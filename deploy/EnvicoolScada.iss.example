@@ -1,0 +1,30 @@
+; Inno Setup 示例 — 复制为 EnvicoolScada.iss 后修改路径与版本
+; 编译: iscc deploy\EnvicoolScada.iss
+
+#define MyAppName "Envicool SCADA"
+#define MyAppExeName "Envicool.Scada.App.exe"
+#define MyAppVersion "1.0.0"
+
+[Setup]
+AppId={{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}
+AppName={#MyAppName}
+AppVersion={#MyAppVersion}
+DefaultDirName={autopf}\Envicool\Scada
+DefaultGroupName={#MyAppName}
+OutputBaseFilename=EnvicoolScada-{#MyAppVersion}-setup
+Compression=lzma2
+SolidCompression=yes
+PrivilegesRequired=admin
+
+[Languages]
+Name: "chinesesimplified"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
+
+[Files]
+Source: "..\publish\app\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
+
+[Icons]
+Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
+Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
+
+[Run]
+Filename: "{app}\{#MyAppExeName}"; Description: "启动 {#MyAppName}"; Flags: nowait postinstall skipifsilent

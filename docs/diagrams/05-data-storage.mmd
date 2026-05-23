@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph Local["本机"]
+        SQLite[("SQLite scada-local.db")]
+        JSON["JSON 工程/日志"]
+    end
+
+    subgraph Server["服务端"]
+        MES["MES WebAPI"]
+        SQL[("SQL Server")]
+    end
+
+    App["Envicool.Scada.App"] --> SQLite
+    App --> JSON
+    App -->|"HTTP 仅对接"| MES
+    MES --> SQL

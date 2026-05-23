@@ -1,0 +1,13 @@
+* text=auto eol=crlf
+
+*.cs diff=csharp
+*.csproj text
+*.props text
+*.targets text
+*.sln text
+*.json text
+*.md text linguist-documentation
+
+*.png binary
+*.jpg binary
+*.ico binary

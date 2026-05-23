@@ -1,0 +1,86 @@
+<Window x:Class="Envicool.Scada.App.Views.ShellView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:hc="https://handyorg.github.io/handycontrol"
+        xmlns:local="clr-namespace:Envicool.Scada.App"
+        xmlns:prism="http://prismlibrary.com/"
+        prism:ViewModelLocator.AutoWireViewModel="True"
+        Title="{Binding Title}"
+        Height="600"
+        Width="1480"
+        MinHeight="420"
+        MinWidth="1280"
+        Background="{StaticResource MonitorSurfaceBrush}"
+        WindowStartupLocation="CenterScreen">
+    <Grid Background="{StaticResource MonitorSurfaceBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Padding="16,10"
+                Background="{StaticResource MonitorSurfaceBrush}"
+                BorderBrush="{StaticResource MonitorCardBorderBrush}"
+                BorderThickness="0,0,0,1">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                    <Border Width="4"
+                            Height="22"
+                            Margin="0,0,12,0"
+                            VerticalAlignment="Center"
+                            Background="{StaticResource MonitorAccentBrush}"
+                            CornerRadius="2" />
+                    <TextBlock VerticalAlignment="Center"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource MonitorTextPrimaryBrush}"
+                               Text="{Binding Title}" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Right"
+                            Margin="16,0,0,0"
+                            VerticalAlignment="Center">
+                    <TextBlock HorizontalAlignment="Right"
+                               FontFamily="Consolas, Cascadia Mono, monospace"
+                               FontSize="13"
+                               Foreground="{StaticResource MonitorTextPrimaryBrush}"
+                               Text="{Binding CurrentTimeText}" />
+                    <TextBlock Margin="0,2,0,0"
+                               HorizontalAlignment="Right"
+                               FontSize="11"
+                               Foreground="{StaticResource MonitorMutedBrush}"
+                               Text="{Binding VersionText}" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Right"
+                            Margin="12,0,12,0"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal">
+                    <Button Margin="0,0,8,0"
+                            Command="{Binding NavigateMonitorCommand}"
+                            Content="采集主页"
+                            Style="{StaticResource MonitorShellHeaderButtonStyle}" />
+                    <Button Margin="0,0,8,0"
+                            Command="{Binding NavigateConfigCommand}"
+                            Content="工程配置"
+                            Style="{StaticResource MonitorShellHeaderButtonStyle}" />
+                    <Button Margin="0,0,8,0"
+                            Command="{Binding ResetWorkflowCommand}"
+                            Content="复  位"
+                            Style="{StaticResource MonitorShellResetButtonStyle}" />
+                    <Button Command="{Binding CheckUpdateCommand}"
+                            Content="检查更新"
+                            Style="{StaticResource MonitorShellHeaderButtonStyle}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <hc:SimplePanel Grid.Row="1" Background="{StaticResource MonitorSurfaceBrush}">
+            <ContentControl HorizontalContentAlignment="Stretch"
+                            VerticalContentAlignment="Stretch"
+                            Background="{StaticResource MonitorSurfaceBrush}"
+                            prism:RegionManager.RegionName="{x:Static local:RegionNames.MainRegion}" />
+        </hc:SimplePanel>
+    </Grid>
+</Window>

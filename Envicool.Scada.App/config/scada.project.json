@@ -1,0 +1,141 @@
+{
+
+  "name": "Demo Machine",
+
+  "machineId": "DEMO-01",
+
+  "devices": [
+
+    {
+
+      "id": "modbus-demo",
+
+      "name": "Modbus TCP Demo",
+
+      "protocol": "modbusTcp",
+
+      "host": "127.0.0.1",
+
+      "port": 502,
+
+      "timeoutMs": 3000,
+      "unitId": 1
+    }
+
+  ],
+
+  "tags": [
+
+    {
+
+      "id": "demo.status",
+
+      "name": "Modbus Status",
+
+      "deviceId": "modbus-demo",
+
+      "address": "HR:0",
+
+      "dataType": "int16",
+
+      "scanRateMs": 500,
+
+      "scale": 1,
+
+      "unit": "",
+
+      "access": "read",
+
+      "uploadEnabled": true
+
+    }
+
+  ],
+
+  "mes": {
+    "enabled": true,
+    "uploadTestData": true,
+    "autoPassStation": true,
+    "timeoutMs": 10000,
+    "apiUrl": "http://127.0.0.1:8080/api/mes/telemetry/{stationCode}",
+    "stationCheckUrl": "http://127.0.0.1:8080/api/mes/station/check",
+    "testUploadUrl": "http://127.0.0.1:8080/api/mes/test/upload",
+    "passStationUrl": "http://127.0.0.1:8080/api/mes/pass",
+    "token": "demo-token",
+    "stationCode": "ST05",
+    "testTimeoutSeconds": 60,
+    "operatorId": "OP001",
+    "equipmentNo": "DEMO-01"
+  },
+
+  "upload": {
+
+    "intervalMs": 1000,
+
+    "http": {
+
+      "enabled": false,
+
+      "method": "POST",
+
+      "headers": {}
+
+    }
+
+  },
+
+  "activeProductModelId": "demo-model-a",
+
+  "productModels": [
+
+    {
+
+      "id": "demo-model-a",
+
+      "name": "示例型号 A",
+
+      "parameters": [
+
+        {
+
+          "id": "pressure",
+
+          "name": "系统压力",
+
+          "unit": "bar",
+
+          "standardValue": 2.5,
+
+          "lowerLimit": 2.0,
+
+          "upperLimit": 3.0,
+
+          "linkedTagId": "test.pressure"
+
+        },
+
+        {
+
+          "id": "flow",
+
+          "name": "流量",
+
+          "unit": "L/min",
+
+          "standardValue": 120,
+
+          "lowerLimit": 100,
+
+          "upperLimit": 140,
+
+          "linkedTagId": "test.flow"
+
+        }
+
+      ]
+
+    }
+
+  ]
+
+}

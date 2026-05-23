@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Envicool.Scada.Runtime</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Envicool.Scada.Core\Envicool.Scada.Core.csproj" />
+    <ProjectReference Include="..\Envicool.Scada.Application\Envicool.Scada.Application.csproj" />
+    <ProjectReference Include="..\Envicool.Scada.Infrastructure\Envicool.Scada.Infrastructure.csproj" />
+    <ProjectReference Include="..\Envicool.Scada.Drivers.Modbus\Envicool.Scada.Drivers.Modbus.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+
+</Project>

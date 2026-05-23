@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant NS as ScadaSparkleUpdater
+    participant User as 用户
+    participant DL as 下载 zip
+    participant BAT as 批处理 robocopy
+    participant App as 重启 exe
+
+    NS->>NS: 拉取 appcast.xml 比对 Version
+    NS->>User: 新版本 → 【确认更新】
+    User->>DL: 确认后下载
+    DL->>NS: CloseApplicationAsync
+    Note over NS: 停引擎、停 Host、退出 WPF
+    NS->>BAT: 解压 + robocopy 覆盖
+    Note over BAT: 保留 config / data / logs
+    BAT->>App: start Envicool.Scada.App.exe

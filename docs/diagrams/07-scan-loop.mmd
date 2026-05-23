@@ -1,0 +1,8 @@
+flowchart TB
+    Start["RunScanLoopAsync"] --> Conn["DeviceConnectionCoordinator 连接/重连"]
+    Conn --> Read["DriverManager 批量读"]
+    Read --> Apply["TagService.ApplyReadResults"]
+    Apply --> Persist["TagDataStore 持久化"]
+    Persist --> RT["SQLite tag_realtime"]
+    UI --> Wait["等待 ScanRate"]
+    Wait --> Start

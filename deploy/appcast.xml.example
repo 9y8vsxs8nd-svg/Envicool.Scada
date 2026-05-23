@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>Envicool SCADA Updates</title>
+    <language>zh-CN</language>
+    <item>
+      <title>Version 1.0.1</title>
+      <sparkle:version>1.0.1</sparkle:version>
+      <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+      <description><![CDATA[
+## 1.0.1
+- 支持 zip + appcast 自动更新
+- 对账报表导出
+      ]]></description>
+      <pubDate>Thu, 21 May 2026 08:00:00 +0000</pubDate>
+      <!-- 推荐：zip 整包（publish 输出根目录打 zip，内含 Envicool.Scada.App.exe） -->
+      <enclosure url="https://your-server/updates/EnvicoolScada-1.0.1-win-x64.zip"
+                 sparkle:os="windows"
+                 length="0"
+                 type="application/octet-stream"
+                 sparkle:version="1.0.1"
+                 sparkle:shortVersionString="1.0.1" />
+      <!-- 共享目录示例 -->
+      <!-- <enclosure url="file://server/share/ScadaUpdates/EnvicoolScada-1.0.1-win-x64.zip" ... /> -->
+    </item>
+  </channel>
+</rss>

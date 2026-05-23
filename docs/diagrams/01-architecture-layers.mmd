@@ -1,0 +1,50 @@
+flowchart TB
+    subgraph App["Envicool.Scada.App"]
+        UI["WPF + Prism UI"]
+        Upd["ScadaAppUpdater"]
+    end
+
+    subgraph Runtime["Envicool.Scada.Runtime"]
+        Engine["ScadaEngine"]
+        Sched["ScanScheduler"]
+        DrvMgr["DriverManager"]
+    end
+
+    subgraph Application["Envicool.Scada.Application"]
+        TagSvc["TagService"]
+        Mes["MesWorkflowService"]
+        Upload["HttpUploadService"]
+    end
+
+    subgraph Infra["Envicool.Scada.Infrastructure"]
+        SQLite[("SQLite")]
+        Log["追溯日志"]
+        Proj["工程 JSON"]
+    end
+
+    subgraph Core["Envicool.Scada.Core"]
+        Models["领域模型 / 规则"]
+    end
+
+    subgraph Drivers["Drivers.Modbus"]
+        ModbusTcp["Modbus TCP"]
+        ModbusRtu["Modbus RTU"]
+    end
+
+    MES_API["MES WebAPI"]
+
+    UI --> Engine
+    UI --> Mes
+    Upd --> HTTP_UPD["appcast + zip"]
+    Engine --> TagSvc
+    Engine --> Sched
+    Sched --> DrvMgr
+    DrvMgr --> Drivers
+    TagSvc --> SQLite
+    Mes --> SQLite
+    Mes --> MES_API
+    Application --> Infra
+    Runtime --> Application
+    App --> Runtime
+    Application --> Core
+    Drivers --> Core

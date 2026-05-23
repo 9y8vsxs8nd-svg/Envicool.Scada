@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> CheckingStation: 扫描条码
+    CheckingStation --> Testing: 工站检查 OK
+    CheckingStation --> Error: 工站检查失败
+    Testing --> Uploading: OK / NG / 超时
+    Uploading --> PassingStation: 上传成功且 OK+自动过站
+    Uploading --> Completed: 成功结束或离线缓存
+    Uploading --> Error: 上传失败且未开离线
+    PassingStation --> Completed: 过站成功
+    PassingStation --> PassFailed: 过站失败
+    PassFailed --> Completed: 重试/强制过站
+    Completed --> Idle: 重置条码
+    Error --> Idle: 重置流程

@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant App as App.xaml.cs
+    participant Host as IHost
+    participant UI as ShellView / MonitorView
+    participant Upd as ScadaAppUpdater
+
+    App->>Host: 构建 DI 并 StartAsync
+    App->>UI: CreateShell + 注册 MainRegion
+    App->>Upd: AttachToMainWindow + StartAsync
+    UI->>UI: StartEngineAsync（采集引擎）

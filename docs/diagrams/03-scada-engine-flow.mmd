@@ -1,0 +1,6 @@
+flowchart LR
+    A["TagService.InitializeAsync"] --> B["加载 scada.project.json"]
+    B --> C["LocalDbInitializer 建表"]
+    C --> D["同步元数据到 SQLite"]
+    D --> E["ScanScheduler.StartAsync"]
+    E --> F["HttpUploadService.StartAsync"]
