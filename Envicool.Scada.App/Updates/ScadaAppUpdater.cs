@@ -15,9 +15,7 @@ using WpfApplication = System.Windows.Application;
 
 namespace Envicool.Scada.App.Updates;
 
-/// <summary>
-/// NetSparkle 自动更新：。
-/// </summary>
+
 public sealed class ScadaAppUpdater : IDisposable
 {
     private readonly ScadaUpdateOptions _options;
