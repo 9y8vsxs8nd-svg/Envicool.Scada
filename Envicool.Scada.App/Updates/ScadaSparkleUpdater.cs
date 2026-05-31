@@ -9,9 +9,6 @@ using NetSparkleUpdater.SignatureVerifiers;
 
 namespace Envicool.Scada.App.Updates;
 
-/// <summary>
-/// 扩展 NetSparkle：Windows 下支持 .zip 包解压覆盖安装（配合 appcast.xml）。
-/// </summary>
 public sealed class ScadaSparkleUpdater : SparkleUpdater
 {
     private readonly string[] _preserveDirectories;
